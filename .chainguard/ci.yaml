@@ -1,0 +1,14 @@
+version: 1
+
+environment:
+  packages: [git, python-3.13]
+
+checks:
+  guardrail-regression:
+    description: >-
+      Fails a pull request whose diff adds a hardcoded secret, deletes or
+      skips a security test, or loosens an authorization guard. Reports
+      file and line for every finding, needs no network access, and passes
+      when there is nothing to look at.
+    cmd: python3 checks/guardrail.py
+    timeout: 5m
